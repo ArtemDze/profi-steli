@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFI STELI — Натяжні стелі Хмельницький</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#07080C;--ink2:#0D1019;--ink3:#141825;--pearl:#F0EDE6;--mist:#8A96A8;--gold:#BFA060;--gold2:#D4B578;--gold3:#7A6535;--white:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--pearl);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;top:-4px;left:-4px;transition:transform .05s}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(191,160,96,.45);border-radius:50%;pointer-events:none;z-index:99998;top:-18px;left:-18px;transition:transform .12s ease}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9000;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;transition:opacity .9s,visibility .9s}
+#loader.hide{opacity:0;visibility:hidden}
+.l-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,5rem);font-weight:700;color:var(--gold);letter-spacing:.18em;display:flex;overflow:hidden}
+.l-ch{display:inline-block;animation:lup .7s cubic-bezier(.16,1,.3,1) both}
+.l-bar{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:20px;animation:lexp 1.6s ease .6s forwards;width:0}
+@keyframes lup{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes lexp{to{width:260px}}
+
+/* NAV */
+nav{position:fixed;top:0;inset-inline:0;z-index:800;padding:26px 64px;display:flex;align-items:center;justify-content:space-between;transition:all .45s}
+nav.s{background:rgba(7,8,12,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(191,160,96,.1);padding:14px 64px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:var(--gold);letter-spacing:.22em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-dot{width:5px;height:5px;background:var(--gold);border-radius:50%}
+.nav-ul{display:flex;gap:36px;list-style:none}
+.nav-ul a{color:var(--mist);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:color .3s;position:relative}
+.nav-ul a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-ul a:hover{color:var(--gold)}
+.nav-ul a:hover::after{width:100%}
+.nav-cta{border:1px solid rgba(191,160,96,.4);color:var(--gold);background:none;padding:10px 26px;font-family:'Outfit',sans-serif;font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.burger span{display:block;width:24px;height:1px;background:var(--gold);transition:all .3s}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.hero-wrap{position:relative;z-index:5;padding:0 64px;width:100%}
+.h-tag{display:flex;align-items:center;gap:14px;margin-bottom:36px;opacity:0;animation:up .8s ease 2.1s forwards}
+.h-tag-line{width:36px;height:1px;background:var(--gold)}
+.h-tag-txt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.h-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,12vw,10.5rem);font-weight:700;line-height:.85;letter-spacing:-.02em;opacity:0;animation:up 1s ease 2.3s forwards}
+.h-title em{font-style:italic;color:var(--gold);display:block}
+.h-right{position:absolute;right:64px;bottom:14vh;max-width:310px;text-align:right;opacity:0;animation:up .9s ease 2.7s forwards}
+.h-desc{font-size:.97rem;color:var(--mist);line-height:1.75;font-weight:300}
+.h-desc a{color:var(--gold);text-decoration:none}
+.h-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+.btn-g{background:var(--gold);color:var(--ink);border:none;padding:15px 34px;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .35s;position:relative;overflow:hidden}
+.btn-g::after{content:'';position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.btn-g:hover::after{transform:scaleX(1);transform-origin:left}
+.btn-g span{position:relative;z-index:1}
+.btn-g:hover{box-shadow:0 0 36px rgba(191,160,96,.35)}
+.btn-o{background:none;border:1px solid rgba(191,160,96,.35);color:var(--pearl);padding:15px 34px;font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .3s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.h-scroll{position:absolute;bottom:36px;left:64px;display:flex;align-items:center;gap:14px;opacity:0;animation:up .8s ease 3.1s forwards}
+.h-scroll-txt{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mist)}
+.h-scroll-line{width:56px;height:1px;overflow:hidden;background:linear-gradient(90deg,var(--gold),transparent)}
+.h-scroll-line::after{content:'';display:block;height:100%;background:var(--gold);animation:sl 2s ease infinite}
+@keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+@keyframes up{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.mq{border-top:1px solid rgba(191,160,96,.13);border-bottom:1px solid rgba(191,160,96,.13);overflow:hidden;padding:16px 0}
+.mq-track{display:flex;white-space:nowrap;animation:mq 30s linear infinite}
+.mq-item{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--gold3);letter-spacing:.1em;padding:0 28px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(191,160,96,.1)}
+.stat{background:var(--ink);padding:44px 36px;position:relative;overflow:hidden;transition:background .35s}
+.stat::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .55s}
+.stat:hover{background:var(--ink2)}
+.stat:hover::after{width:100%}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-l{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:8px}
+
+/* SECTION */
+.pad{padding:130px 64px}
+.ey{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ey-line{width:30px;height:1px;background:var(--gold)}
+.ey-txt{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.s-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,5vw,4rem);font-weight:700;line-height:1.05}
+
+/* WHY */
+#why{background:var(--ink2)}
+.why-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:center;margin-top:72px}
+.why-vis{position:relative;height:540px}
+.why-frame{position:absolute;inset:0;background:var(--ink3);overflow:hidden}
+.why-gr{position:absolute;inset:0;background-image:linear-gradient(rgba(191,160,96,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(191,160,96,.035) 1px,transparent 1px);background-size:48px 48px}
+.why-sh{position:absolute;inset:0;background:linear-gradient(118deg,transparent 28%,rgba(191,160,96,.07) 50%,transparent 72%);animation:sh 5s ease-in-out infinite}
+@keyframes sh{0%,100%{transform:translateX(-100%) skewX(-12deg)}50%{transform:translateX(200%) skewX(-12deg)}}
+#wc{position:absolute;inset:0;width:100%;height:100%}
+.wc-tl,.wc-br{position:absolute;width:52px;height:52px;border-color:var(--gold);border-style:solid;opacity:.35}
+.wc-tl{top:14px;left:14px;border-width:1px 0 0 1px}
+.wc-br{bottom:14px;right:14px;border-width:0 1px 1px 0}
+.why-bdg{position:absolute;top:28px;right:-22px;background:var(--gold);color:var(--ink);padding:18px 22px;text-align:center}
+.why-bdg-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;line-height:1}
+.why-bdg-t{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:2px}
+.feats{display:flex;flex-direction:column;gap:2px}
+.feat{padding:26px 30px;border:1px solid rgba(191,160,96,.07);display:flex;gap:18px;align-items:flex-start;transition:all .4s;cursor:default}
+.feat:hover{background:rgba(191,160,96,.05);border-color:rgba(191,160,96,.22);transform:translateX(6px)}
+.feat-ico{width:42px;height:42px;flex-shrink:0;border:1px solid rgba(191,160,96,.18);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:border-color .4s}
+.feat:hover .feat-ico{border-color:var(--gold)}
+.feat-h{font-size:.9rem;font-weight:600;margin-bottom:5px}
+.feat-b{font-size:.82rem;color:var(--mist);line-height:1.7;font-weight:300}
+
+/* PORTFOLIO */
+#portfolio{background:var(--ink)}
+.port-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:32px;flex-wrap:wrap}
+.port-sub{max-width:280px;font-size:.88rem;color:var(--mist);line-height:1.7;font-weight:300}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.port-item{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:default;background:var(--ink3)}
+.port-canvas{width:100%;height:100%;display:block}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,12,.85) 0%,transparent 50%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:20px}
+.port-item:hover .port-overlay{opacity:1}
+.port-tag{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.port-name{font-size:.95rem;font-weight:500;margin-top:4px}
+
+/* ADVANTAGES */
+#adv{background:var(--ink2)}
+.adv-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px;gap:32px;flex-wrap:wrap}
+.adv-desc{max-width:290px;font-size:.88rem;color:var(--mist);line-height:1.7;font-weight:300}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(191,160,96,.1)}
+.adv-c{background:var(--ink2);padding:42px 34px;position:relative;transition:background .4s;cursor:default;overflow:hidden}
+.adv-c::after{content:'';position:absolute;left:0;bottom:0;width:3px;height:0;background:var(--gold);transition:height .5s}
+.adv-c:hover{background:var(--ink3)}
+.adv-c:hover::after{height:100%}
+.adv-idx{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:700;color:rgba(191,160,96,.07);line-height:1;margin-bottom:22px;transition:color .4s}
+.adv-c:hover .adv-idx{color:rgba(191,160,96,.16)}
+.adv-t{font-size:.92rem;font-weight:600;margin-bottom:9px}
+.adv-b{font-size:.82rem;color:var(--mist);line-height:1.7;font-weight:300}
+
+/* PRICES */
+#prices{background:var(--ink)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:72px}
+.price-card{background:var(--ink2);padding:44px 36px;position:relative;transition:all .4s;cursor:default;border:1px solid rgba(191,160,96,.07)}
+.price-card.featured{background:var(--ink3);border:1px solid rgba(191,160,96,.35)}
+.price-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;font-weight:600;white-space:nowrap}
+.price-type{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:500}
+.price-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:8px}
+.price-val{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px}
+.price-per{font-size:.8rem;color:var(--mist);margin-bottom:28px}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.price-list li{display:flex;gap:10px;font-size:.85rem;color:var(--mist);align-items:flex-start;font-weight:300}
+.price-list li::before{content:'—';color:var(--gold);flex-shrink:0}
+.price-note{font-size:.75rem;color:var(--mist);font-style:italic;border-top:1px solid rgba(191,160,96,.12);padding-top:16px;margin-top:auto}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.featured:hover{transform:translateY(-6px)}
+
+/* PROCESS */
+#process{background:var(--ink2)}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:44px;margin-top:72px;position:relative}
+.proc-steps::before{content:'';position:absolute;top:28px;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(191,160,96,.28),transparent)}
+.proc-ring{width:56px;height:56px;border:1px solid rgba(191,160,96,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;background:var(--ink2);position:relative;z-index:1;transition:all .4s}
+.proc-step:hover .proc-ring{border-color:var(--gold);box-shadow:0 0 22px rgba(191,160,96,.2)}
+.proc-n{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold)}
+.proc-free{display:inline-block;background:rgba(191,160,96,.1);color:var(--gold);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;margin-bottom:12px;font-weight:600}
+.proc-t{font-size:.92rem;font-weight:600;margin-bottom:9px}
+.proc-b{font-size:.81rem;color:var(--mist);line-height:1.7;font-weight:300}
+
+/* REVIEWS */
+#reviews{background:var(--ink)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:72px}
+.rev-card{background:var(--ink2);padding:40px 32px;position:relative;transition:all .4s;cursor:default;border:1px solid rgba(191,160,96,.06)}
+.rev-card:hover{background:var(--ink3);border-color:rgba(191,160,96,.18);transform:translateY(-4px)}
+.rev-stars{display:flex;gap:4px;margin-bottom:20px}
+.rev-star{color:var(--gold);font-size:1rem}
+.rev-text{font-size:.88rem;color:var(--mist);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:24px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-avatar{width:42px;height:42px;border-radius:50%;background:rgba(191,160,96,.15);border:1px solid rgba(191,160,96,.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.rev-name{font-size:.88rem;font-weight:600}
+.rev-loc{font-size:.75rem;color:var(--mist);margin-top:2px}
+.rev-quote{position:absolute;top:24px;right:28px;font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(191,160,96,.1);line-height:1}
+
+/* FAQ */
+#faq{background:var(--ink2)}
+.faq-wrap{max-width:780px;margin:72px auto 0}
+.faq-item{border-bottom:1px solid rgba(191,160,96,.12);cursor:default}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:20px}
+.faq-qtxt{font-size:.97rem;font-weight:500;line-height:1.4}
+.faq-icon{width:28px;height:28px;border:1px solid rgba(191,160,96,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);font-size:1.1rem;transition:all .35s;font-weight:300}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease,padding .35s}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:20px}
+.faq-atxt{font-size:.87rem;color:var(--mist);line-height:1.8;font-weight:300}
+
+/* CONTACT */
+#contact{background:var(--ink);position:relative;overflow:hidden}
+.c-glow{position:absolute;left:-180px;top:50%;transform:translateY(-50%);width:560px;height:560px;background:radial-gradient(circle,rgba(191,160,96,.065),transparent 70%);pointer-events:none}
+.c-layout{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start;position:relative;z-index:1}
+.c-det{display:flex;gap:16px;align-items:flex-start;margin-top:40px}
+.c-ico{width:38px;height:38px;flex-shrink:0;border:1px solid rgba(191,160,96,.18);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.c-lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:500}
+.c-val{font-size:.92rem}
+.c-val a{color:var(--pearl);text-decoration:none;transition:color .3s}
+.c-val a:hover{color:var(--gold)}
+.free-b{margin-top:48px;border:1px solid rgba(191,160,96,.22);padding:24px 28px;background:rgba(191,160,96,.04);display:flex;gap:16px;align-items:flex-start}
+.free-ico{font-size:1.7rem;flex-shrink:0}
+.free-t{font-size:.86rem;line-height:1.65;font-weight:300}
+.free-t strong{color:var(--gold);font-weight:600}
+.socs{display:flex;flex-direction:column;gap:10px;margin-top:36px}
+.soc{display:flex;align-items:center;gap:12px;color:var(--mist);text-decoration:none;font-size:.85rem;transition:color .3s;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.soc:hover{color:var(--gold)}
+.soc-i{width:34px;height:34px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:background .3s}
+.soc:hover .soc-i{background:rgba(191,160,96,.15)}
+.form-box{border:1px solid rgba(191,160,96,.14);padding:48px 44px;background:var(--ink2);position:relative}
+.form-box::before{content:'';position:absolute;top:0;left:0;width:44px;height:44px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}
+.form-box::after{content:'';position:absolute;bottom:0;right:0;width:44px;height:44px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.form-h{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;margin-bottom:5px}
+.form-s{font-size:.82rem;color:var(--mist);margin-bottom:36px;font-weight:300}
+.fl{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:7px;font-weight:500}
+.fi,.fsel,.fta{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--pearl);padding:12px 15px;font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:all .3s;appearance:none}
+.fta{resize:vertical;min-height:88px}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--gold);background:rgba(191,160,96,.05);box-shadow:0 0 0 3px rgba(191,160,96,.08)}
+.fi::placeholder,.fta::placeholder{color:rgba(138,150,168,.38)}
+.fsel option{background:var(--ink2)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{margin-bottom:16px}
+.fsub{width:100%;background:var(--gold);color:var(--ink);border:none;padding:16px;font-family:'Outfit',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .35s;margin-top:6px;position:relative;overflow:hidden}
+.fsub::before{content:'';position:absolute;inset:0;background:var(--gold2);transform:translateX(-100%);transition:transform .4s}
+.fsub:hover::before{transform:translateX(0)}
+.fsub span{position:relative;z-index:1}
+.fsub:hover{box-shadow:0 8px 28px rgba(191,160,96,.32)}
+.f-ok{display:none;border:1px solid rgba(191,160,96,.4);background:rgba(191,160,96,.08);padding:18px;text-align:center;color:var(--gold);font-size:.88rem;margin-top:14px}
+.f-ok.show{display:block;animation:up .5s ease}
+
+/* FOOTER */
+footer{background:#040507;border-top:1px solid rgba(191,160,96,.1);padding:68px 64px 38px}
+.ft-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--gold);letter-spacing:.2em;display:block;margin-bottom:14px}
+.ft-desc{font-size:.82rem;color:var(--mist);line-height:1.75;max-width:270px;font-weight:300}
+.ft-col-t{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:500}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-links a{color:var(--mist);font-size:.83rem;text-decoration:none;transition:color .3s}
+.ft-links a:hover{color:var(--pearl)}
+.ft-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:26px;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:rgba(138,150,168,.38);flex-wrap:wrap;gap:8px}
+
+/* FLOAT */
+.fb{position:fixed;bottom:30px;right:30px;z-index:700;width:54px;height:54px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.35rem;animation:fp 3s ease infinite;transition:transform .3s}
+.fb:hover{transform:scale(1.1)}
+@keyframes fp{0%,100%{box-shadow:0 4px 22px rgba(191,160,96,.42)}50%{box-shadow:0 4px 40px rgba(191,160,96,.7)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .85s ease,transform .85s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}.rv.d6{transition-delay:.6s}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:15px 24px}
+  nav.s{padding:12px 24px}
+  .nav-ul,.nav-cta{display:none}
+  .burger{display:flex}
+  .pad{padding:80px 24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr;gap:36px}
+  .why-vis{height:260px}
+  .why-bdg{right:10px}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .adv-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .proc-steps{grid-template-columns:1fr 1fr;gap:28px}
+  .proc-steps::before{display:none}
+  .rev-grid{grid-template-columns:1fr}
+  .c-layout{grid-template-columns:1fr;gap:36px}
+  .form-box{padding:28px 22px}
+  .f-row{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr;gap:36px}
+  footer{padding:44px 24px 30px}
+  .ft-bot{flex-direction:column;text-align:center}
+  .hero-wrap{padding:0 24px}
+  .h-right{position:static;text-align:left;max-width:100%;margin-top:36px;opacity:1;animation:none}
+  .h-btns{justify-content:flex-start}
+  .h-scroll{left:24px}
+  .adv-top,.port-intro{flex-direction:column}
+  .faq-wrap{margin-top:48px}
+}
+@media(max-width:520px){
+  .proc-steps{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr}
+  .h-btns{flex-direction:column}
+  .btn-g,.btn-o{width:100%;max-width:300px}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<div id="loader">
+  <div class="l-logo" id="lw"></div>
+  <div class="l-bar"></div>
+</div>
+
+<a href="tel:+380973643932" class="fb" title="Подзвонити">📞</a>
+
+<nav id="nav">
+  <a href="#" class="logo"><div class="logo-dot"></div>PROFI STELI</a>
+  <ul class="nav-ul">
+    <li><a href="#why">Переваги</a></li>
+    <li><a href="#portfolio">Роботи</a></li>
+    <li><a href="#prices">Ціни</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Замір безкоштовно</button>
+  <button class="burger" id="brgr" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hc"></canvas>
+  <div class="hero-wrap">
+    <div class="h-tag"><div class="h-tag-line"></div><span class="h-tag-txt">Хмельницький · Вся область · Виїзд на села</span></div>
+    <h1 class="h-title">Натяжні<em>стелі</em></h1>
+    <div class="h-right">
+      <p class="h-desc">Ідеальна поверхня за один день. Безкоштовний виклик майстра. Консультація Віталія: <a href="tel:+380973643932">097 364 39 32</a></p>
+      <div class="h-btns">
+        <button class="btn-g" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><span>Залишити заявку</span></button>
+        <button class="btn-o" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Наші роботи</button>
+      </div>
+    </div>
+  </div>
+  <div class="h-scroll"><span class="h-scroll-txt">Гортати</span><div class="h-scroll-line"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-track" id="mqt">
+  <span class="mq-item">Натяжні стелі</span><span class="mq-item">·</span>
+  <span class="mq-item">Безкоштовний замір</span><span class="mq-item">·</span>
+  <span class="mq-item">Хмельницький</span><span class="mq-item">·</span>
+  <span class="mq-item">Висока якість</span><span class="mq-item">·</span>
+  <span class="mq-item">Монтаж за 1 день</span><span class="mq-item">·</span>
+  <span class="mq-item">Вся область</span><span class="mq-item">·</span>
+  <span class="mq-item">Натяжні стелі</span><span class="mq-item">·</span>
+  <span class="mq-item">Безкоштовний замір</span><span class="mq-item">·</span>
+  <span class="mq-item">Хмельницький</span><span class="mq-item">·</span>
+  <span class="mq-item">Висока якість</span><span class="mq-item">·</span>
+  <span class="mq-item">Монтаж за 1 день</span><span class="mq-item">·</span>
+  <span class="mq-item">Вся область</span><span class="mq-item">·</span>
+</div></div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat rv"><div class="stat-n" data-to="500">0+</div><div class="stat-l">Виконаних об'єктів</div></div>
+  <div class="stat rv d1"><div class="stat-n">1 день</div><div class="stat-l">Час монтажу</div></div>
+  <div class="stat rv d2"><div class="stat-n">100 л/м²</div><div class="stat-l">Водостійкість плівки</div></div>
+  <div class="stat rv d3"><div class="stat-n">0 грн</div><div class="stat-l">Виклик на замір</div></div>
+</div>
+
+<!-- WHY -->
+<section id="why" class="pad">
+  <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Чому натяжна стеля</span></div>
+  <h2 class="s-h rv d1">Краще рішення<br>для сучасного ремонту</h2>
+  <div class="why-grid">
+    <div class="why-vis rv d2">
+      <div class="why-frame">
+        <div class="why-gr"></div><div class="why-sh"></div>
+        <canvas id="wc"></canvas>
+        <div class="wc-tl"></div><div class="wc-br"></div>
+      </div>
+      <div class="why-bdg"><div class="why-bdg-n">ТОП</div><div class="why-bdg-t">якість</div></div>
+    </div>
+    <div class="feats">
+      <div class="feat rv d1"><div class="feat-ico">🛡️</div><div><div class="feat-h">Захист від потопу</div><div class="feat-b">Плівка витримує до 100 л води на м² — меблі та підлога в безпеці навіть при прориві у сусідів зверху.</div></div></div>
+      <div class="feat rv d2"><div class="feat-ico">⚡</div><div><div class="feat-h">Без підготовки основи</div><div class="feat-b">Монтаж прямо поверх нерівностей — не потрібно вирівнювати базову стелю. Готово за 1 день.</div></div></div>
+      <div class="feat rv d3"><div class="feat-ico">♾️</div><div><div class="feat-h">Десятки років без ремонту</div><div class="feat-b">Не жовтіє, не розтягується, миється звичними засобами. Підходить навіть для ванної та басейну.</div></div></div>
+      <div class="feat rv d4"><div class="feat-ico">🧰</div><div><div class="feat-h">Ховає всі комунікації</div><div class="feat-b">Проводка, трубопроводи, нерівності — все зникає за ідеально рівною поверхнею стелі.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="pad">
+  <div class="port-intro">
+    <div>
+      <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Наші роботи</span></div>
+      <h2 class="s-h rv d1">Портфоліо</h2>
+    </div>
+    <p class="port-sub rv d2">Кожен об'єкт — це результат точного виміру, якісного матеріалу та фахової роботи.</p>
+  </div>
+  <div class="port-grid">
+    <div class="port-item rv"><canvas class="port-canvas" data-type="glossy" data-color="#1a2540"></canvas><div class="port-overlay"><div><div class="port-tag">Глянцева стеля</div><div class="port-name">Вітальня · 28 м²</div></div></div></div>
+    <div class="port-item rv d1"><canvas class="port-canvas" data-type="matte" data-color="#111827"></canvas><div class="port-overlay"><div><div class="port-tag">Матова стеля</div><div class="port-name">Спальня · 18 м²</div></div></div></div>
+    <div class="port-item rv d2"><canvas class="port-canvas" data-type="multi" data-color="#0d1520"></canvas><div class="port-overlay"><div><div class="port-tag">Багаторівнева</div><div class="port-name">Зал · 42 м²</div></div></div></div>
+    <div class="port-item rv d3"><canvas class="port-canvas" data-type="bath" data-color="#162030"></canvas><div class="port-overlay"><div><div class="port-tag">Ванна кімната</div><div class="port-name">Санвузол · 6 м²</div></div></div></div>
+    <div class="port-item rv d4"><canvas class="port-canvas" data-type="office" data-color="#0f1825"></canvas><div class="port-overlay"><div><div class="port-tag">Офісна стеля</div><div class="port-name">Офіс · 65 м²</div></div></div></div>
+    <div class="port-item rv d5"><canvas class="port-canvas" data-type="kitchen" data-color="#1c2035"></canvas><div class="port-overlay"><div><div class="port-tag">Кухня</div><div class="port-name">Кухня-студіо · 22 м²</div></div></div></div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="adv" class="pad">
+  <div class="adv-top">
+    <div><div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Наші переваги</span></div><h2 class="s-h rv d1">Чому обирають нас</h2></div>
+    <p class="adv-desc rv d2">Команда фахівців із Хмельницького. Виконуємо роботи по всій області, виїжджаємо на села.</p>
+  </div>
+  <div class="adv-grid">
+    <div class="adv-c rv"><div class="adv-idx">01</div><div class="adv-t">Безкоштовний замір</div><div class="adv-b">Виклик майстра та вимірювання — абсолютно безкоштовно. Приїдемо в зручний для вас час.</div></div>
+    <div class="adv-c rv d1"><div class="adv-idx">02</div><div class="adv-t">Висока якість</div><div class="adv-b">Використовуємо лише перевірені матеріали від надійних виробників. Якість гарантується.</div></div>
+    <div class="adv-c rv d2"><div class="adv-idx">03</div><div class="adv-t">Монтаж за 1 день</div><div class="adv-b">Встановлення займає один день. Отримуєте ідеальний результат без тривалого очікування.</div></div>
+    <div class="adv-c rv d3"><div class="adv-idx">04</div><div class="adv-t">По всій області</div><div class="adv-b">Приймаємо замовлення з Хмельницького, районів та сіл. Виїзд без зайвих доплат.</div></div>
+    <div class="adv-c rv d4"><div class="adv-idx">05</div><div class="adv-t">Будь-яке приміщення</div><div class="adv-b">Кухня, ванна, спальня, офіс, басейн — натяжна стеля підходить для будь-якого простору.</div></div>
+    <div class="adv-c rv d5"><div class="adv-idx">06</div><div class="adv-t">Гарантія на роботи</div><div class="adv-b">Відповідаємо за якість монтажу. У разі будь-яких питань — вирішуємо швидко і без зайвих слів.</div></div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="pad">
+  <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Вартість послуг</span></div>
+  <h2 class="s-h rv d1">Прозорі ціни</h2>
+  <div class="price-grid">
+    <div class="price-card rv d1">
+      <div class="price-type">Стандарт</div>
+      <div class="price-name">Матова стеля</div>
+      <div class="price-val">від 180</div>
+      <div class="price-per">грн / м²</div>
+      <ul class="price-list">
+        <li>Матове полотно будь-якого кольору</li>
+        <li>Монтаж та профіль включено</li>
+        <li>Підходить для будь-якої кімнати</li>
+        <li>Гарантія на матеріал</li>
+      </ul>
+      <div class="price-note">Мінімальна площа замовлення — 10 м²</div>
+    </div>
+    <div class="price-card featured rv d2">
+      <div class="price-badge">Найпопулярніше</div>
+      <div class="price-type">Преміум</div>
+      <div class="price-name">Глянцева стеля</div>
+      <div class="price-val">від 220</div>
+      <div class="price-per">грн / м²</div>
+      <ul class="price-list">
+        <li>Дзеркальний глянець — ефект об'єму</li>
+        <li>Візуально збільшує приміщення</li>
+        <li>Монтаж та профіль включено</li>
+        <li>Підходить для залу і спальні</li>
+      </ul>
+      <div class="price-note">Безкоштовний виїзд на замір та консультація</div>
+    </div>
+    <div class="price-card rv d3">
+      <div class="price-type">Преміум+</div>
+      <div class="price-name">Багаторівнева</div>
+      <div class="price-val">від 320</div>
+      <div class="price-per">грн / м²</div>
+      <ul class="price-list">
+        <li>Складні конструкції та ніші</li>
+        <li>Підсвітка та приховані карнизи</li>
+        <li>Індивідуальний дизайн-проект</li>
+        <li>Преміальна фурнітура</li>
+      </ul>
+      <div class="price-note">Ціна залежить від складності конструкції</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="pad">
+  <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Як ми працюємо</span></div>
+  <h2 class="s-h rv d1">Просто і прозоро</h2>
+  <div class="proc-steps">
+    <div class="proc-step rv d1"><div class="proc-ring"><div class="proc-n">1</div></div><div class="proc-free">Безкоштовно</div><div class="proc-t">Заявка та замір</div><div class="proc-b">Залишаєте заявку або телефонуєте — майстер приїжджає на замір у зручний час.</div></div>
+    <div class="proc-step rv d2"><div class="proc-ring"><div class="proc-n">2</div></div><div class="proc-free">Швидко</div><div class="proc-t">Розрахунок і підбір</div><div class="proc-b">Точна вартість і допомога у виборі кольору та фактури стелі для вашого інтер'єру.</div></div>
+    <div class="proc-step rv d3"><div class="proc-ring"><div class="proc-n">3</div></div><div class="proc-free">1 день</div><div class="proc-t">Монтаж</div><div class="proc-b">Фахова команда встановлює стелю за один день. Прибираємо за собою — результат одразу.</div></div>
+    <div class="proc-step rv d4"><div class="proc-ring"><div class="proc-n">4</div></div><div class="proc-free">Гарантія</div><div class="proc-t">Здача об'єкту</div><div class="proc-b">Перевіряємо якість разом із вами. Надаємо гарантію на матеріал і роботу.</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="pad">
+  <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Відгуки клієнтів</span></div>
+  <h2 class="s-h rv d1">Що кажуть про нас</h2>
+  <div class="rev-grid">
+    <div class="rev-card rv d1">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Зробили стелю у вітальні та спальні. Майстри приїхали вчасно, все зробили акуратно й швидко — за один день. Результат просто шикарний, глянець додав стільки світла в кімнату! Дуже задоволена, рекомендую всім.</div>
+      <div class="rev-author"><div class="rev-avatar">ОК</div><div><div class="rev-name">Оксана Коваль</div><div class="rev-loc">Хмельницький</div></div></div>
+    </div>
+    <div class="rev-card rv d2">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Замовляли натяжну стелю у ванну — боявся що не візьмуться, бо маленька площа. Але хлопці приїхали без проблем, зробили все чисто й охайно. Вже два роки — жодних нарікань. Молодці!</div>
+      <div class="rev-author"><div class="rev-avatar">СМ</div><div><div class="rev-name">Сергій Мельник</div><div class="rev-loc">Шепетівка</div></div></div>
+    </div>
+    <div class="rev-card rv d3">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Зверталась після потопу від сусідів — стара стеля вся облізла. Profi Steli приїхали на замір наступного дня, ціна виявилась дуже приємною. Нова стеля виглядає краще за стару ремонтну!</div>
+      <div class="rev-author"><div class="rev-avatar">НП</div><div><div class="rev-name">Наталія Петренко</div><div class="rev-loc">Хмельницький</div></div></div>
+    </div>
+    <div class="rev-card rv d4">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Робили офіс 65 квадратів — все зробили за 2 дні. Ціна, якість і терміни на найвищому рівні. Особлива подяка Віталію за консультацію і підбір кольору. Вже рекомендую знайомим підприємцям.</div>
+      <div class="rev-author"><div class="rev-avatar">АГ</div><div><div class="rev-name">Андрій Гончар</div><div class="rev-loc">Хмельницький</div></div></div>
+    </div>
+    <div class="rev-card rv d5">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Живу в селі під Хмельницьким — думала не поїдуть. Подзвонила, Віталій одразу сказав що приїдуть. Зробили все за день, ціна навіть нижча ніж очікувала. Дякую за підхід до людей!</div>
+      <div class="rev-author"><div class="rev-avatar">ЛС</div><div><div class="rev-name">Людмила Савченко</div><div class="rev-loc">с. Мачухи</div></div></div>
+    </div>
+    <div class="rev-card rv d6">
+      <div class="rev-quote">"</div>
+      <div class="rev-stars"><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span><span class="rev-star">★</span></div>
+      <div class="rev-text">Замовляли багаторівневу стелю з підсвіткою у вітальні. Результат перевершив очікування — гості думають що дорогий євроремонт. А майстри впорались за один день! Однозначно рекомендую.</div>
+      <div class="rev-author"><div class="rev-avatar">ВБ</div><div><div class="rev-name">Василь Бондаренко</div><div class="rev-loc">Хмельницький</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="pad">
+  <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Часті запитання</span></div>
+  <h2 class="s-h rv d1">FAQ</h2>
+  <div class="faq-wrap">
+    <div class="faq-item rv d1"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Скільки коштує замір і виїзд майстра?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Виклик майстра на замір — абсолютно безкоштовний. Ми приїдемо, зробимо точні виміри, проконсультуємо щодо матеріалу та кольору і надамо остаточну вартість без жодних зобов'язань з вашого боку.</div></div></div>
+    <div class="faq-item rv d2"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Скільки часу займає монтаж натяжної стелі?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Монтаж стандартної кімнати займає від 2 до 6 годин. Квартиру з декількох кімнат зробимо за 1 робочий день. Після завершення прибираємо за собою — ви отримуєте готовий результат одразу.</div></div></div>
+    <div class="faq-item rv d3"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Чи виїжджаєте в райони і села?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Так, ми працюємо по всій Хмельницькій області. Виїжджаємо в райони і в села — без зайвих доплат за виїзд. Телефонуйте Віталію: 097 364 39 32, домовимось на зручний час.</div></div></div>
+    <div class="faq-item rv d4"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Чи можна встановити стелю у ванній кімнаті?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Так, натяжні стелі абсолютно водостійкі. Їх можна встановлювати у ванних кімнатах, санвузлах і навіть у басейнах. Матеріал не схильний до вологи, цвілі та деформацій при перепадах температури.</div></div></div>
+    <div class="faq-item rv d5"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Чи потрібно готувати стелю перед монтажем?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Ні! Це одна з головних переваг натяжних стель. Монтаж виконується прямо поверх існуючої стелі, навіть якщо вона нерівна або з дефектами. Не потрібно штукатурити, фарбувати чи якось підготовляти поверхню.</div></div></div>
+    <div class="faq-item rv d6"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-qtxt">Яка гарантія на натяжну стелю?</span><div class="faq-icon">+</div></div><div class="faq-a"><div class="faq-atxt">Ми надаємо гарантію як на матеріал, так і на виконані роботи. Натяжні стелі — дуже довговічний матеріал, який зазвичай служить десятки років без будь-якого ремонту чи спеціального догляду.</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="pad">
+  <div class="c-glow"></div>
+  <div class="c-layout">
+    <div>
+      <div class="ey rv"><div class="ey-line"></div><span class="ey-txt">Зв'яжіться з нами</span></div>
+      <h2 class="s-h rv d1">Залишіть заявку — приїдемо безкоштовно</h2>
+      <div class="c-det rv d2"><div class="c-ico">📍</div><div><div class="c-lbl">Де ми знаходимось</div><div class="c-val">Хмельницький та вся область</div></div></div>
+      <div class="c-det rv d3"><div class="c-ico">📞</div><div><div class="c-lbl">Телефон — Віталій</div><div class="c-val"><a href="tel:+380973643932">097 364 39 32</a></div></div></div>
+      <div class="c-det rv d4"><div class="c-ico">🕐</div><div><div class="c-lbl">Режим роботи</div><div class="c-val">Щодня, 8:00 – 20:00</div></div></div>
+      <div class="free-b rv d5"><div class="free-ico">🎯</div><div class="free-t"><strong>Виклик майстра на замір — безкоштовно!</strong><br>Залишіть заявку і ми зв'яжемось протягом 30 хвилин</div></div>
+      <div class="socs rv d6">
+        <a href="https://instagram.com/profi_steli.khm" target="_blank" class="soc"><div class="soc-i">📷</div><span>Instagram @profi_steli.khm</span></a>
+        <a href="https://tiktok.com/@profi_steli.khm" target="_blank" class="soc"><div class="soc-i">🎵</div><span>TikTok @profi_steli.khm</span></a>
+      </div>
+    </div>
+    <div class="form-box rv d2">
+      <div class="form-h">Безкоштовна консультація</div>
+      <div class="form-s">Заповніть форму — передзвонимо протягом 30 хвилин</div>
+      <div id="theForm">
+        <div class="f-row">
+          <div class="ff"><label class="fl">Ваше ім'я</label><input class="fi" id="fn" placeholder="Олексій"/></div>
+          <div class="ff"><label class="fl">Телефон</label><input class="fi" id="fp" type="tel" placeholder="097 364 39 32"/></div>
+        </div>
+        <div class="ff"><label class="fl">Місто або село</label><input class="fi" id="fc" placeholder="Хмельницький"/></div>
+        <div class="ff"><label class="fl">Тип приміщення</label><select class="fsel" id="fr"><option value="">Оберіть...</option><option>Квартира</option><option>Будинок</option><option>Офіс</option><option>Ванна кімната</option><option>Інше</option></select></div>
+        <div class="ff"><label class="fl">Площа стелі</label><input class="fi" id="fa" placeholder="наприклад: 20 м²"/></div>
+        <div class="ff"><label class="fl">Коментар</label><textarea class="fta" id="fco" placeholder="Розкажіть про ваше приміщення..."></textarea></div>
+        <button class="fsub" onclick="doSubmit()"><span>✓ Залишити заявку</span></button>
+      </div>
+      <div class="f-ok" id="fok">🎉 Дякуємо! Ваша заявка прийнята.<br>Віталій зателефонує вам протягом 30 хвилин.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div><span class="ft-logo">PROFI · STELI</span><p class="ft-desc">Встановлення натяжних стель у Хмельницькому та по всій області. Висока якість, швидкий монтаж, безкоштовний замір.</p></div>
+    <div><div class="ft-col-t">Навігація</div><ul class="ft-links"><li><a href="#why">Чому натяжна стеля</a></li><li><a href="#portfolio">Наші роботи</a></li><li><a href="#prices">Ціни</a></li><li><a href="#reviews">Відгуки</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Залишити заявку</a></li></ul></div>
+    <div><div class="ft-col-t">Контакти</div><ul class="ft-links"><li><a href="tel:+380973643932">097 364 39 32 — Віталій</a></li><li><a href="https://instagram.com/profi_steli.khm" target="_blank">Instagram @profi_steli.khm</a></li><li><a href="https://tiktok.com/@profi_steli.khm" target="_blank">TikTok @profi_steli.khm</a></li><li>Хмельницький та область</li></ul></div>
+  </div>
+  <div class="ft-bot"><span>© 2025 Profi Steli — Хмельницький</span><span>Натяжні стелі · Хмельницький та область</span></div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform='translate('+mx+'px,'+my+'px)';});
+(function lc(){cx+=(mx-cx)*.1;cy+=(my-cy)*.1;cur2.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lc);})();
+document.querySelectorAll('a,button,.feat,.adv-c,.proc-step,.rev-card,.price-card,.faq-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur2.style.transform+=' scale(1.7)';cur2.style.borderColor='rgba(191,160,96,.8)'});
+  el.addEventListener('mouseleave',()=>{cur2.style.borderColor='rgba(191,160,96,.45)'});
+});
+
+// LOADER
+const lw=document.getElementById('lw');
+'PROFI\u00A0STELI'.split('').forEach((c,i)=>{const s=document.createElement('span');s.className='l-ch';s.style.animationDelay=(i*.065)+'s';s.textContent=c;lw.appendChild(s);});
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),2100));
+
+// NAV
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>70));
+
+// HERO CANVAS
+const hc=document.getElementById('hc'),hx=hc.getContext('2d');
+function hR(){hc.width=innerWidth;hc.height=innerHeight;}
+hR();window.addEventListener('resize',hR);
+const hpts=[];for(let i=0;i<90;i++)hpts.push({x:Math.random()*3000,y:Math.random()*2000,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.14,r:Math.random()*1.4+.3,o:Math.random()*.38+.05});
+let hmx=innerWidth/2,hmy=innerHeight/2;
+window.addEventListener('mousemove',e=>{hmx=e.clientX;hmy=e.clientY;});
+(function dH(){
+  hx.clearRect(0,0,hc.width,hc.height);
+  const g=hx.createLinearGradient(0,0,0,hc.height);
+  g.addColorStop(0,'#07080C');g.addColorStop(.55,'#090B12');g.addColorStop(1,'#040507');
+  hx.fillStyle=g;hx.fillRect(0,0,hc.width,hc.height);
+  hx.strokeStyle='rgba(191,160,96,.028)';hx.lineWidth=1;
+  for(let x=0;x<hc.width;x+=88){hx.beginPath();hx.moveTo(x,0);hx.lineTo(x,hc.height);hx.stroke();}
+  for(let y=0;y<hc.height;y+=88){hx.beginPath();hx.moveTo(0,y);hx.lineTo(hc.width,y);hx.stroke();}
+  const mg=hx.createRadialGradient(hmx,hmy,0,hmx,hmy,520);
+  mg.addColorStop(0,'rgba(191,160,96,.065)');mg.addColorStop(1,'transparent');
+  hx.fillStyle=mg;hx.fillRect(0,0,hc.width,hc.height);
+  hpts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=hc.width;if(p.x>hc.width)p.x=0;if(p.y<0)p.y=hc.height;if(p.y>hc.height)p.y=0;hx.beginPath();hx.arc(p.x%hc.width,p.y%hc.height,p.r,0,Math.PI*2);hx.fillStyle='rgba(191,160,96,'+p.o+')';hx.fill();});
+  const t=Date.now()*.00035;
+  for(let i=0;i<3;i++){const bx=hc.width*.15+Math.sin(t+i*2.1)*hc.width*.32,by=hc.height*.25+Math.cos(t*1.2+i)*hc.height*.22;const rg=hx.createRadialGradient(bx,by,0,bx,by,320+i*90);rg.addColorStop(0,'rgba(191,160,96,'+(0.038+i*.008)+')');rg.addColorStop(1,'transparent');hx.fillStyle=rg;hx.fillRect(0,0,hc.width,hc.height);}
+  requestAnimationFrame(dH);
+})();
+
+// WHY CANVAS
+const wc=document.getElementById('wc'),wx=wc.getContext('2d');
+function wR(){wc.width=wc.offsetWidth;wc.height=wc.offsetHeight;}
+setTimeout(()=>{wR();window.addEventListener('resize',wR);},150);
+(function dW(){
+  if(!wc.width){requestAnimationFrame(dW);return;}
+  wx.clearRect(0,0,wc.width,wc.height);
+  const t=Date.now()*.0009;
+  for(let i=0;i<9;i++){const y=wc.height*(.08+i*.1)+Math.sin(t*.65+i*.75)*13;wx.beginPath();wx.moveTo(0,y);for(let x=0;x<=wc.width;x+=5){wx.lineTo(x,y+Math.sin(x*.016+t+i*.45)*11);}wx.strokeStyle='rgba(191,160,96,'+(0.048-.004*i)+')';wx.lineWidth=1.5;wx.stroke();}
+  const cg=wx.createRadialGradient(wc.width/2,wc.height/2,0,wc.width/2,wc.height/2,wc.width*.5);cg.addColorStop(0,'rgba(191,160,96,.09)');cg.addColorStop(1,'transparent');wx.fillStyle=cg;wx.fillRect(0,0,wc.width,wc.height);
+  requestAnimationFrame(dW);
+})();
+
+// PORTFOLIO CANVASES
+function drawPortCanvas(canvas){
+  const ctx=canvas.getContext('2d'),type=canvas.dataset.type,baseColor=canvas.dataset.color;
+  canvas.width=canvas.offsetWidth||400;canvas.height=canvas.offsetHeight||300;
+  const w=canvas.width,h=canvas.height;
+  let t=0;
+  function frame(){
+    ctx.fillStyle=baseColor;ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='rgba(191,160,96,.04)';ctx.lineWidth=1;
+    const gs=44;
+    for(let x=0;x<w;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    for(let y=0;y<h;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+    t+=.008;
+    if(type==='glossy'){
+      const sg=ctx.createLinearGradient(Math.sin(t)*w,0,w,h);
+      sg.addColorStop(0,'transparent');sg.addColorStop(.4+Math.sin(t)*.1,'rgba(232,244,248,.18)');
+      sg.addColorStop(.6+Math.sin(t)*.05,'rgba(191,160,96,.12)');sg.addColorStop(1,'transparent');
+      ctx.fillStyle=sg;ctx.fillRect(0,0,w,h);
+    } else if(type==='matte'){
+      for(let i=0;i<4;i++){const rg=ctx.createRadialGradient(w*.2+i*w*.2,h/2+Math.sin(t+i)*30,0,w*.2+i*w*.2,h/2,80+i*20);rg.addColorStop(0,'rgba(191,160,96,.06)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);}
+    } else if(type==='multi'){
+      ctx.strokeStyle='rgba(191,160,96,.18)';ctx.lineWidth=2;
+      ctx.strokeRect(w*.1,h*.15,w*.8,h*.7);
+      ctx.strokeRect(w*.2,h*.25,w*.6,h*.5);
+      const rg=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.3);rg.addColorStop(0,'rgba(191,160,96,.1)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);
+    } else {
+      for(let i=0;i<5;i++){const y=h*(.15+i*.17)+Math.sin(t+i*.6)*8;ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=w;x+=4){ctx.lineTo(x,y+Math.sin(x*.02+t)*6);}ctx.strokeStyle='rgba(191,160,96,.07)';ctx.lineWidth=1;ctx.stroke();}
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+setTimeout(()=>{document.querySelectorAll('.port-canvas').forEach(c=>{if(c.offsetWidth)drawPortCanvas(c);});},300);
+
+// REVEAL
+const rvO=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvO.unobserve(x.target);}});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>rvO.observe(el));
+
+// COUNTER
+const sb=document.querySelector('.stats');
+if(sb){let done=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;document.querySelectorAll('[data-to]').forEach(el=>{let c=0,tg=+el.dataset.to,s=tg/55;const iv=setInterval(()=>{c+=s;if(c>=tg){el.textContent=tg+'+';clearInterval(iv);}else el.textContent=Math.floor(c)+'+';},18);});}},{threshold:.4}).observe(sb);}
+
+// FAQ
+function toggleFaq(btn){const item=btn.closest('.faq-item');const isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!isOpen)item.classList.add('open');}
+
+// FORM
+function doSubmit(){
+  const n=document.getElementById('fn').value,p=document.getElementById('fp').value;
+  if(!n){document.getElementById('fn').style.borderColor='#c0392b';return;}
+  if(!p){document.getElementById('fp').style.borderColor='#c0392b';return;}
+  const f=document.getElementById('theForm');f.style.transition='opacity .5s';f.style.opacity='0';
+  setTimeout(()=>{f.style.display='none';document.getElementById('fok').classList.add('show');},500);
+}
+</script>
+</body>
+</html>

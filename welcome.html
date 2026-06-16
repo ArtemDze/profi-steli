@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш сайт готовий — Profi Steli</title>
+<meta property="og:title" content="Ваш сайт готовий 🎉">
+<meta property="og:description" content="Profi Steli — преміальний сайт для натяжних стель. Відкрийте щоб подивитись.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#07080C;color:#F0EDE6;font-family:'Outfit',sans-serif}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg::before{content:'';position:absolute;top:-20%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse,rgba(191,160,96,.09) 0%,transparent 65%)}
+.bg::after{content:'';position:absolute;bottom:-10%;right:-10%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(191,160,96,.06) 0%,transparent 65%)}
+
+.card{position:relative;z-index:1;width:100%;max-width:400px;background:#0D1019;border:1px solid rgba(191,160,96,.18);padding:36px 28px 32px;text-align:center}
+.card::before{content:'';position:absolute;top:0;left:0;width:36px;height:36px;border-left:2px solid #BFA060;border-top:2px solid #BFA060}
+.card::after{content:'';position:absolute;bottom:0;right:0;width:36px;height:36px;border-right:2px solid #BFA060;border-bottom:2px solid #BFA060}
+
+.from{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#8A96A8;margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:10px}
+.from-line{width:18px;height:1px;background:rgba(191,160,96,.3)}
+
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#BFA060;letter-spacing:.22em;margin-bottom:24px}
+
+/* MOCKUP */
+.mockup{background:#141825;border:1px solid rgba(191,160,96,.1);margin:0 auto 24px;overflow:hidden;position:relative}
+.mock-bar{height:20px;background:rgba(191,160,96,.05);display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid rgba(191,160,96,.06)}
+.mock-dot{width:5px;height:5px;border-radius:50%}
+.mock-body{padding:12px}
+.mock-eyebrow{font-size:.38rem;letter-spacing:.14em;text-transform:uppercase;color:#BFA060;margin-bottom:4px}
+.mock-h{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;line-height:1;margin-bottom:3px}
+.mock-h em{color:#BFA060;font-style:italic}
+.mock-s{font-size:.47rem;color:#8A96A8;margin-bottom:8px;font-weight:300}
+.mock-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:7px}
+.mock-stat{background:rgba(191,160,96,.06);padding:4px 2px;text-align:center}
+.mock-stat-n{font-family:'Cormorant Garamond',serif;font-size:.7rem;font-weight:700;color:#BFA060}
+.mock-stat-l{font-size:.35rem;color:#8A96A8;margin-top:1px}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:7px}
+.mock-c{background:rgba(191,160,96,.04);padding:5px 4px}
+.mock-cn{font-size:.38rem;color:rgba(191,160,96,.4);font-family:'Cormorant Garamond',serif;font-weight:700}
+.mock-ct{font-size:.4rem;font-weight:600;color:#F0EDE6;margin-top:1px}
+.mock-rev{background:rgba(191,160,96,.04);padding:6px 8px;margin-bottom:6px}
+.mock-rev-s{font-size:.55rem;color:#BFA060;margin-bottom:3px}
+.mock-rev-t{font-size:.4rem;color:#8A96A8;line-height:1.4;font-style:italic}
+.mock-faq{display:flex;flex-direction:column;gap:2px}
+.mock-faq-i{background:rgba(191,160,96,.03);border-left:1px solid rgba(191,160,96,.15);padding:4px 8px;font-size:.38rem;color:#8A96A8;display:flex;justify-content:space-between}
+.mock-shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(191,160,96,.08) 50%,transparent 75%);animation:sh 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes sh{0%,100%{transform:translateX(-120%)}50%{transform:translateX(120%)}}
+
+.heading{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;line-height:1.15;margin-bottom:10px}
+.heading em{color:#BFA060;font-style:italic}
+.sub{font-size:.85rem;color:#8A96A8;line-height:1.65;font-weight:300;margin-bottom:24px}
+
+.feats{display:flex;flex-direction:column;gap:2px;margin-bottom:24px;text-align:left}
+.f{display:flex;align-items:center;gap:10px;padding:8px 11px;background:rgba(191,160,96,.04);border:1px solid rgba(191,160,96,.06);font-size:.8rem;font-weight:300;color:#8A96A8}
+.f-ico{font-size:.9rem;flex-shrink:0}
+.f strong{color:#F0EDE6;font-weight:500}
+
+/* TWO BUTTONS */
+.btns{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.btn-main{display:block;width:100%;background:#BFA060;color:#07080C;padding:15px;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+.btn-main:active{background:#D4B578}
+.btn-sec{display:block;width:100%;background:transparent;color:#BFA060;padding:13px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(191,160,96,.35);transition:all .25s}
+.btn-sec:active{background:rgba(191,160,96,.08)}
+
+.note{font-size:.7rem;color:rgba(138,150,168,.5);line-height:1.6;margin-bottom:20px}
+.note strong{color:rgba(138,150,168,.75)}
+
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(191,160,96,.14),transparent);margin:0 0 20px}
+
+.contacts{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.con{text-align:center}
+.con-l{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(138,150,168,.45);margin-bottom:2px}
+.con-v{font-size:.8rem;color:#F0EDE6}
+.con-v a{color:#F0EDE6;text-decoration:none}
+.sep{width:1px;height:26px;background:rgba(191,160,96,.12)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="card">
+
+  <div class="from"><div class="from-line"></div>Спеціально для вас<div class="from-line"></div></div>
+
+  <div class="logo">PROFI · STELI</div>
+
+  <div class="mockup">
+    <div class="mock-bar">
+      <div class="mock-dot" style="background:#c0392b;opacity:.6"></div>
+      <div class="mock-dot" style="background:#f39c12;opacity:.6"></div>
+      <div class="mock-dot" style="background:#27ae60;opacity:.6"></div>
+      <div style="flex:1;margin-left:6px;background:rgba(191,160,96,.05);height:10px"></div>
+    </div>
+    <div class="mock-body">
+      <div class="mock-eyebrow">Хмельницький · Вся область</div>
+      <div class="mock-h">Натяжні<em> стелі</em></div>
+      <div class="mock-s">Ідеальна поверхня за один день. Безкоштовний виклик майстра.</div>
+      <div class="mock-stats">
+        <div class="mock-stat"><div class="mock-stat-n">500+</div><div class="mock-stat-l">Об'єктів</div></div>
+        <div class="mock-stat"><div class="mock-stat-n">1 день</div><div class="mock-stat-l">Монтаж</div></div>
+        <div class="mock-stat"><div class="mock-stat-n">100 л</div><div class="mock-stat-l">Захист</div></div>
+        <div class="mock-stat"><div class="mock-stat-n">0 грн</div><div class="mock-stat-l">Замір</div></div>
+      </div>
+      <div class="mock-grid">
+        <div class="mock-c"><div class="mock-cn">01</div><div class="mock-ct">Безкоштовний замір</div></div>
+        <div class="mock-c"><div class="mock-cn">02</div><div class="mock-ct">Висока якість</div></div>
+        <div class="mock-c"><div class="mock-cn">03</div><div class="mock-ct">Монтаж 1 день</div></div>
+      </div>
+      <div class="mock-rev">
+        <div class="mock-rev-s">★★★★★</div>
+        <div class="mock-rev-t">"Зробили стелю за один день. Результат шикарний!" — Оксана К., Хмельницький</div>
+      </div>
+      <div class="mock-faq">
+        <div class="mock-faq-i"><span>Скільки коштує замір?</span><span>+</span></div>
+        <div class="mock-faq-i"><span>Чи виїжджаєте в села?</span><span>+</span></div>
+      </div>
+    </div>
+    <div class="mock-shine"></div>
+  </div>
+
+  <h1 class="heading">Ваш сайт<br><em>вже готовий</em></h1>
+  <p class="sub">Преміальний сайт з портфоліо, цінами, відгуками і формою заявок. Клієнти знаходять вас самі 24/7.</p>
+
+  <div class="feats">
+    <div class="f"><span class="f-ico">🎯</span><span><strong>Форма заявок</strong> — замовлення вночі та у вихідні</span></div>
+    <div class="f"><span class="f-ico">🖼</span><span><strong>Портфоліо</strong> — 6 категорій ваших робіт</span></div>
+    <div class="f"><span class="f-ico">💰</span><span><strong>Ціни</strong> — клієнт бачить вартість до дзвінка</span></div>
+    <div class="f"><span class="f-ico">⭐</span><span><strong>Відгуки і FAQ</strong> — знімають всі сумніви</span></div>
+    <div class="f"><span class="f-ico">📱</span><span><strong>Мобільна версія</strong> — ідеально на телефоні</span></div>
+  </div>
+
+  <div class="btns">
+    <a class="btn-main" href="index.html">👆 Відкрити сайт</a>
+    <a class="btn-sec" href="pitch.html">📊 Чому це вигідно</a>
+  </div>
+
+  <p class="note">Хостинг + домен на рік — <strong>~580 грн.</strong><br>Окупається з першого клієнта.</p>
+
+  <div class="div"></div>
+
+  <div class="contacts">
+    <div class="con">
+      <div class="con-l">Телефон</div>
+      <div class="con-v"><a href="tel:+380973643932">097 364 39 32</a></div>
+    </div>
+    <div class="sep"></div>
+    <div class="con">
+      <div class="con-l">Instagram</div>
+      <div class="con-v"><a href="https://instagram.com/profi_steli.khm" target="_blank">@profi_steli.khm</a></div>
+    </div>
+    <div class="sep"></div>
+    <div class="con">
+      <div class="con-l">TikTok</div>
+      <div class="con-v"><a href="https://tiktok.com/@profi_steli.khm" target="_blank">@profi_steli.khm</a></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Profi Steli — Пропозиція</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#07080C;--ink2:#0D1019;--ink3:#141825;--gold:#BFA060;--gold2:#D4B578;--pearl:#F0EDE6;--mist:#8A96A8}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--pearl);font-family:'Outfit',sans-serif}
+
+/* DECK — full viewport, one slide at a time */
+.deck{position:fixed;inset:0;overflow:hidden}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:72px 32px 80px;
+  opacity:0;pointer-events:none;
+  transform:translateX(100%);
+  transition:transform .45s cubic-bezier(.4,0,.2,1), opacity .45s ease;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.prev{transform:translateX(-100%);opacity:0}
+
+/* PROGRESS */
+.prog-bar{position:fixed;top:0;left:0;height:3px;background:var(--gold);transition:width .4s ease;z-index:200}
+
+/* LOGO */
+.top-logo{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(7,8,12,.92);backdrop-filter:blur(12px);z-index:150;border-bottom:1px solid rgba(191,160,96,.1)}
+.logo-txt{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:.18em}
+.slide-counter{font-size:.72rem;letter-spacing:.1em;color:var(--mist)}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(7,8,12,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(191,160,96,.1);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:150}
+.nav-btn{width:48px;height:48px;border:1px solid rgba(191,160,96,.3);background:transparent;color:var(--gold);font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;transition:all .25s;-webkit-appearance:none}
+.nav-btn:active{background:var(--gold);color:var(--ink)}
+.nav-btn:disabled{opacity:.25;pointer-events:none}
+.dots-row{display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(191,160,96,.35);transition:all .3s;background:transparent}
+.dot.on{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
+
+/* ── SHARED ELEMENTS ── */
+.ey{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ey-l{width:24px;height:1px;background:var(--gold);flex-shrink:0}
+.ey-t{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.s-h{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,3.2rem);font-weight:700;line-height:1.05;margin-bottom:20px}
+.slide-inner{width:100%;max-width:560px}
+
+/* ── SLIDE 1 COVER ── */
+.s1-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(191,160,96,.1) 0%,transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(191,160,96,.06) 0%,transparent 50%);pointer-events:none}
+.s1-inner{position:relative;z-index:1;text-align:center;width:100%;max-width:500px}
+.s1-tag{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px}
+.s1-tag-line{width:24px;height:1px;background:var(--gold)}
+.s1-tag-txt{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.s1-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,12vw,6rem);font-weight:700;line-height:.88;letter-spacing:-.01em;margin-bottom:20px}
+.s1-title em{color:var(--gold);font-style:italic;display:block}
+.s1-desc{font-size:.95rem;color:var(--mist);line-height:1.7;font-weight:300;margin-bottom:32px;max-width:340px;margin-left:auto;margin-right:auto}
+.s1-pill{display:inline-block;border:1px solid rgba(191,160,96,.3);color:var(--mist);padding:8px 18px;font-size:.75rem;letter-spacing:.08em;margin-bottom:12px}
+.s1-hint{font-size:.72rem;color:rgba(138,150,168,.5);letter-spacing:.05em}
+
+/* ── SLIDE 2 PROBLEM ── */
+.compare{display:flex;flex-direction:column;gap:3px;width:100%}
+.compare-col{padding:20px;background:var(--ink2);border-left:3px solid}
+.compare-col.bad{border-color:rgba(192,57,43,.5)}
+.compare-col.good{border-color:var(--gold)}
+.col-head{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.compare-col.bad .col-head{color:rgba(192,57,43,.8)}
+.compare-col.good .col-head{color:var(--gold)}
+.col-rows{display:flex;flex-direction:column;gap:8px}
+.col-row{display:flex;gap:9px;font-size:.85rem;color:var(--mist);line-height:1.45;font-weight:300}
+.col-row span:first-child{flex-shrink:0;margin-top:1px}
+
+/* ── SLIDE 3 FEATURES ── */
+.feat-list{display:flex;flex-direction:column;gap:3px;width:100%}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--ink2);border:1px solid rgba(191,160,96,.07);transition:border-color .3s}
+.feat:active{border-color:rgba(191,160,96,.25)}
+.feat-ico{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.feat-h{font-size:.88rem;font-weight:600;margin-bottom:3px}
+.feat-b{font-size:.78rem;color:var(--mist);line-height:1.5;font-weight:300}
+
+/* ── SLIDE 4 REVIEWS ── */
+.reviews{display:flex;flex-direction:column;gap:12px;width:100%}
+.rev{background:var(--ink2);border:1px solid rgba(191,160,96,.08);padding:20px}
+.rev-stars{display:flex;gap:2px;color:var(--gold);font-size:.85rem;margin-bottom:10px}
+.rev-txt{font-size:.85rem;color:var(--mist);line-height:1.7;font-weight:300;font-style:italic;margin-bottom:14px}
+.rev-author{display:flex;align-items:center;gap:10px}
+.rev-av{width:36px;height:36px;border-radius:50%;background:rgba(191,160,96,.12);border:1px solid rgba(191,160,96,.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.rev-name{font-size:.84rem;font-weight:600}
+.rev-loc{font-size:.7rem;color:var(--mist)}
+
+/* ── SLIDE 5 ROI ── */
+.roi-box{background:var(--ink2);border:1px solid rgba(191,160,96,.15);padding:24px;width:100%;position:relative;margin-bottom:16px}
+.roi-box::before{content:'';position:absolute;top:0;left:0;width:28px;height:28px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}
+.roi-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(191,160,96,.08);font-size:.88rem;gap:12px}
+.roi-row:last-child{border:none;font-weight:600;font-size:.95rem;padding-top:14px}
+.roi-val{color:var(--gold);font-weight:500;text-align:right;flex-shrink:0}
+.roi-val.green{color:#5DCAA5}
+.points{display:flex;flex-direction:column;gap:10px;width:100%}
+.point{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--ink2);border:1px solid rgba(191,160,96,.07)}
+.point-n{width:32px;height:32px;flex-shrink:0;background:rgba(191,160,96,.1);border:1px solid rgba(191,160,96,.2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:700;color:var(--gold)}
+.point-h{font-size:.85rem;font-weight:600;margin-bottom:3px}
+.point-b{font-size:.78rem;color:var(--mist);line-height:1.5;font-weight:300}
+
+/* grid on wider screens */
+@media(min-width:600px){
+  .compare{flex-direction:row}
+  .compare-col{flex:1}
+  .slide{padding:72px 40px 80px}
+}
+@media(min-width:900px){
+  .slide{padding:80px 60px 80px}
+  .s1-title{font-size:7rem}
+}
+</style>
+</head>
+<body>
+
+<div class="prog-bar" id="prog"></div>
+
+<div class="top-logo">
+  <div class="logo-txt">PROFI · STELI</div>
+  <div class="slide-counter" id="cnt">1 / 5</div>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s0">
+  <div class="s1-bg"></div>
+  <div class="s1-inner">
+    <div class="s1-tag"><div class="s1-tag-line"></div><span class="s1-tag-txt">Пропозиція для вашого бізнесу</span><div class="s1-tag-line"></div></div>
+    <h1 class="s1-title">Сайт, що<em>продає</em></h1>
+    <p class="s1-desc">Готовий преміальний вебсайт для вашого бізнесу натяжних стель — щоб клієнти знаходили вас самі.</p>
+    <div class="s1-pill">Profi Steli · Хмельницький</div><br>
+    <div class="s1-hint">← свайп або кнопки →</div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s1">
+  <div class="slide-inner">
+    <div class="ey"><div class="ey-l"></div><span class="ey-t">Реальна ситуація</span></div>
+    <h2 class="s-h">Чому Instagram<br>вже не достатньо</h2>
+    <div class="compare">
+      <div class="compare-col bad">
+        <div class="col-head">📱 Тільки соцмережі — зараз</div>
+        <div class="col-rows">
+          <div class="col-row"><span>✗</span><span>Клієнт не знайде вас у Google</span></div>
+          <div class="col-row"><span>✗</span><span>Ціну пояснюєте вручну в кожному DM</span></div>
+          <div class="col-row"><span>✗</span><span>Заявки лише коли ви онлайн</span></div>
+          <div class="col-row"><span>✗</span><span>Виглядаєте менш серйозно за конкурентів</span></div>
+        </div>
+      </div>
+      <div class="compare-col good">
+        <div class="col-head">🌐 З вашим новим сайтом</div>
+        <div class="col-rows">
+          <div class="col-row"><span>✓</span><span>Клієнти знаходять вас самі через Google</span></div>
+          <div class="col-row"><span>✓</span><span>Ціни і FAQ відповідають замість вас 24/7</span></div>
+          <div class="col-row"><span>✓</span><span>Форма заявок приймає замовлення вночі</span></div>
+          <div class="col-row"><span>✓</span><span>Преміальний вигляд = більше довіри</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="ey"><div class="ey-l"></div><span class="ey-t">Що входить</span></div>
+    <h2 class="s-h">Все що потрібно<br>для продажу</h2>
+    <div class="feat-list">
+      <div class="feat"><div class="feat-ico">🎯</div><div><div class="feat-h">Форма заявок</div><div class="feat-b">Клієнт залишає ім'я і телефон — ви отримуєте лід навіть вночі</div></div></div>
+      <div class="feat"><div class="feat-ico">✨</div><div><div class="feat-h">Преміальний дизайн</div><div class="feat-b">Анімації, золота палітра, кастомний курсор — виглядає як великий бренд</div></div></div>
+      <div class="feat"><div class="feat-ico">🖼</div><div><div class="feat-h">Портфоліо робіт</div><div class="feat-b">6 категорій: вітальня, ванна, офіс, кухня та інше</div></div></div>
+      <div class="feat"><div class="feat-ico">💰</div><div><div class="feat-h">Розділ цін</div><div class="feat-b">3 тарифи — клієнт розуміє вартість ще до дзвінка</div></div></div>
+      <div class="feat"><div class="feat-ico">⭐</div><div><div class="feat-h">Відгуки клієнтів</div><div class="feat-b">6 відгуків з іменами і 5 зірками — закривають сумніви</div></div></div>
+      <div class="feat"><div class="feat-ico">📱</div><div><div class="feat-h">Мобільна версія</div><div class="feat-b">Ідеально виглядає на телефоні — де 70% вашого трафіку</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s3">
+  <div class="slide-inner">
+    <div class="ey"><div class="ey-l"></div><span class="ey-t">Соціальний доказ</span></div>
+    <h2 class="s-h">Що кажуть<br>клієнти</h2>
+    <div class="reviews">
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">Зробили стелю у вітальні та спальні за один день. Результат шикарний — глянець додав стільки світла!</div>
+        <div class="rev-author"><div class="rev-av">ОК</div><div><div class="rev-name">Оксана Коваль</div><div class="rev-loc">Хмельницький</div></div></div>
+      </div>
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">Живу в селі — думала не поїдуть. Зробили все за день, ціна навіть нижча ніж очікувала!</div>
+        <div class="rev-author"><div class="rev-av">ЛС</div><div><div class="rev-name">Людмила Савченко</div><div class="rev-loc">с. Мачухи</div></div></div>
+      </div>
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">Офіс 65 м² — за 2 дні. Ціна, якість і терміни на найвищому рівні. Рекомендую!</div>
+        <div class="rev-author"><div class="rev-av">АГ</div><div><div class="rev-name">Андрій Гончар</div><div class="rev-loc">Хмельницький</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="ey"><div class="ey-l"></div><span class="ey-t">Повернення інвестиції</span></div>
+    <h2 class="s-h">Окупається<br>з першого клієнта</h2>
+    <div class="roi-box">
+      <div style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500">Розрахунок на рік</div>
+      <div class="roi-row"><span>Середній чек за кімнату</span><span class="roi-val">3–6 000 грн</span></div>
+      <div class="roi-row"><span>Хостинг на рік</span><span class="roi-val">~400 грн</span></div>
+      <div class="roi-row"><span>Домен .com.ua</span><span class="roi-val">~180 грн</span></div>
+      <div class="roi-row"><span>Всього витрат</span><span class="roi-val">~580 грн</span></div>
+      <div class="roi-row"><span>Окупність</span><span class="roi-val green">1 клієнт ✓</span></div>
+    </div>
+    <div class="points">
+      <div class="point"><div class="point-n">1</div><div><div class="point-h">Постійний потік з Google</div><div class="point-b">Сайт працює 24/7 — клієнти знаходять вас поки ви на об'єкті</div></div></div>
+      <div class="point"><div class="point-n">2</div><div><div class="point-h">Сайт вже готовий</div><div class="point-b">Не треба чекати розробки. Залишилось розмістити і запустити</div></div></div>
+      <div class="point"><div class="point-n">3</div><div><div class="point-h">Вищий середній чек</div><div class="point-b">Преміальний сайт дозволяє обгрунтовано брати більше за конкурентів</div></div></div>
+    </div>
+    <div style="margin-top:20px;padding:16px;background:rgba(191,160,96,.07);border:1px solid rgba(191,160,96,.2);text-align:center">
+      <div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Зв'яжіться з нами</div>
+      <a href="tel:+380973643932" style="display:block;font-size:1.3rem;font-weight:600;color:var(--pearl);text-decoration:none;margin-bottom:4px">097 364 39 32</a>
+      <div style="font-size:.78rem;color:var(--mist)">Віталій · Хмельницький</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="bottom-nav">
+  <button class="nav-btn" id="btnPrev" onclick="go(-1)" disabled>←</button>
+  <div class="dots-row" id="dots"></div>
+  <button class="nav-btn" id="btnNext" onclick="go(1)">→</button>
+</div>
+
+<script>
+var cur=0, total=5;
+
+// BUILD DOTS
+var dotsEl=document.getElementById('dots');
+for(var i=0;i<total;i++){
+  var d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  (function(idx){d.onclick=function(){goTo(idx);};})(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  var slides=document.querySelectorAll('.slide');
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('prev');
+  setTimeout(function(old){return function(){slides[old].classList.remove('prev');};}(cur), 500);
+  cur=Math.max(0,Math.min(total-1,n));
+  slides[cur].classList.add('active');
+  // scroll slide to top
+  slides[cur].scrollTop=0;
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===cur);});
+  document.getElementById('cnt').textContent=(cur+1)+' / '+total;
+  document.getElementById('prog').style.width=((cur+1)/total*100)+'%';
+  document.getElementById('btnPrev').disabled=cur===0;
+  document.getElementById('btnNext').disabled=cur===total-1;
+}
+
+function go(d){goTo(cur+d);}
+
+// KEYBOARD
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+
+// TOUCH SWIPE
+var tx=0,ty=0,swiping=false;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiping=true;},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!swiping)return;
+  var dx=Math.abs(e.touches[0].clientX-tx),dy=Math.abs(e.touches[0].clientY-ty);
+  // if mostly vertical — let slide scroll, don't swipe
+  if(dy>dx*1.5)swiping=false;
+},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(!swiping)return;
+  var dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>52)go(dx<0?1:-1);
+  swiping=false;
+},{passive:true});
+
+// INIT
+document.getElementById('prog').style.width=(1/total*100)+'%';
+</script>
+</body>
+</html>
